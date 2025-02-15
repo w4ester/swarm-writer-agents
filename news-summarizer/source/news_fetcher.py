@@ -6,9 +6,9 @@ import requests
 import re
 import os
 from time import sleep
-from random import uniform
 import pytz
 from duckduckgo_search import DDGS
+import secrets
 
 
 class NewsFetcher:
@@ -108,7 +108,7 @@ class NewsFetcher:
         try:
             location_query = self._get_location_query(location)
             articles.extend(self._fetch_duckduckgo_news(location_query))
-            sleep(uniform(1, 2))  # Adding a delay to avoid hitting rate limits
+            sleep(secrets.SystemRandom().uniform(1, 2))  # Adding a delay to avoid hitting rate limits
         except Exception as e:
             print(f"Error fetching location-specific news: {str(e)}")
 
@@ -119,7 +119,7 @@ class NewsFetcher:
                 for feed in default_feeds:
                     query = feed["query"]
                     articles.extend(self._fetch_duckduckgo_news(query))
-                    sleep(uniform(1, 2))  # Adding a delay between queries
+                    sleep(secrets.SystemRandom().uniform(1, 2))  # Adding a delay between queries
             except Exception as e:
                 print(f"Error fetching default news: {str(e)}")
 
