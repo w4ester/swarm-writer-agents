@@ -187,7 +187,7 @@ class HotelAgent(BaseAgent):
         }
         print(f"\n ===>>> Searching for hotels with parameters {search_params} \n ====")
         try:
-            response = requests.get("https://serpapi.com/search", params=search_params)
+            response = requests.get("https://serpapi.com/search", params=search_params, timeout=60)
             print(
                 "\n\n ==>Hotel search response:", response.json()
             )  # Print JSON response
