@@ -113,6 +113,7 @@ from .base_agent import BaseAgent
 import os
 from datetime import datetime
 import requests
+from security import safe_requests
 
 
 class CityResolverAgent(BaseAgent):
@@ -187,7 +188,7 @@ class HotelAgent(BaseAgent):
         }
         print(f"\n ===>>> Searching for hotels with parameters {search_params} \n ====")
         try:
-            response = requests.get("https://serpapi.com/search", params=search_params)
+            response = safe_requests.get("https://serpapi.com/search", params=search_params)
             print(
                 "\n\n ==>Hotel search response:", response.json()
             )  # Print JSON response
